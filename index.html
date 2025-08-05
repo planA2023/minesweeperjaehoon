@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>지뢰찾기</title>
+  <style>
+    #board {
+      display: grid;
+      grid-template-columns: repeat(15, 30px);
+      gap: 1px;
+      width: fit-content;
+    }
+    .cell {
+      width: 30px;
+      height: 30px;
+      background-color: #ccc;
+      text-align: center;
+      line-height: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cell.open {
+      background-color: #eee;
+      cursor: default;
+    }
+    .cell.mine::after {
+      content: "💣";
+    }
+    .cell.flag::after {
+      content: "🚩";
+    }
+  </style>
+</head>
+<body>
+  <h1>지뢰찾기 15x15</h1>
+  <div id="board"></div>
+  <p id="status"></p>
+  <script src="script.js"></script>
+</body>
+</html>
